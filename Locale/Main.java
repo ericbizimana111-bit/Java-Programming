@@ -10,7 +10,7 @@ public class Main {
         // Scanner input = new Scanner(System.in);
         // input.useLocale(Locale.GERMANY);
 
-        // System.out.println("Enter a decimal number here like 2.9");
+        // System.out.println("Enter a decimal number here like 2,9");
         // double number = input.nextDouble();
 
         // System.out.printf("You Entered: %.2f%n", number);
@@ -53,3 +53,5 @@ public class Main {
     }
 
 }
+
+
