@@ -31,6 +31,6 @@ public class Main {
     public static void main(String[] args) {
         MyRunnable t1 = new MyRunnable(); //That object contains the implementation of the run() method. 
         //Thread t1 = new Thread(obj); //The Thread class has a constructor that accepts a Runnable object.
-        t1.start();
+        
     }
 }    
