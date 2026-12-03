@@ -23,7 +23,7 @@ class Bye implements Runnable {
     }
 }
 // runnable interface is  a function interface
-public class Main {
+public class InterruptedException {
     public static void main(String[] args) {
         Thread t1 =new Thread(new Hello());
         Thread t2 =new Thread(new Bye());

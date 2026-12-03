@@ -12,7 +12,7 @@ class MyRunnable implements Runnable {
     }
 }
 
-public class Main {
+public class ThreadRunnable {
     public static void main(String[] args) {
 
         // Creating thread using Thread class
@@ -28,3 +28,12 @@ public class Main {
     }
 }
 
+// start() method
+// - Creates a new thread of execution.
+// - Internally calls the run() method.
+// - Allows multiple threads to execute concurrently.
+// - A thread can only be started once.
+// run() method
+// - Contains the code that the thread executes.
+// - Calling it directly does not create a new thread.
+// - It executes like a normal method in the current thread.
