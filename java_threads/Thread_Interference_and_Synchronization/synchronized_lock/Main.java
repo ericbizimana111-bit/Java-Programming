@@ -66,14 +66,16 @@ class Counter {
 
     void increment() {
 
-        lock.lock();
+        lock.lock(); //acquires lock
 
-        try {
+        try { // try : executes the code that needs protection.
 
             count++;
 
-        } finally {
+        } finally { //Finally : executes wether an exception occurs or not (with a few exceptional JVM termination cases)
+
             lock.unlock();
+
         }
 
     }
@@ -84,7 +86,9 @@ public class Main {
 
     public static void main(String[] args) throws InterruptedException {
 
+
         Counter count = new Counter();
+
 
         Thread t1 = new Thread(() -> {
 
@@ -93,23 +97,21 @@ public class Main {
             }
         });
 
-        Thread t2 = new Thread(
 
-                () -> {
-                    for (int i = 0; i < 1000; i++) {
-                        count.increment();
-                    }
-                });
+        Thread t2 = new Thread(() -> {
 
+            for (int i = 0; i < 1000; i++) {
+                count.increment();
+            }
+        });
 
-                t1.start();
-                t2.start();
+        t1.start();
+        t2.start();
 
-                t1.join();
-                t2.join();
+        t1.join();
+        t2.join();
 
-
-                System.out.println("final increment" + ' ' + count.count);
+        System.out.println("final increment" + ' ' + count.count);
 
     }
 

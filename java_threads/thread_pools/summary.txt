@@ -1,0 +1,156 @@
+Part E: Thread Pools in Java (Simple Notes)
+19. What is a thread pool?
+A thread pool is a group of threads that are ready to perform tasks.
+
+Instead of creating a new thread every time, Java reuses existing threads.
+
+Simple example:
+
+Imagine:
+- 5 tasks need to be completed.
+- There are only 2 workers (threads).
+- Each worker completes one task and then takes another task.
+Easy Java code:
+import java.util.concurrent.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        ExecutorService e =
+            Executors.newFixedThreadPool(2);
+
+        e.execute(() -> System.out.println("Task 1"));
+        e.execute(() -> System.out.println("Task 2"));
+
+        e.shutdown();
+    }
+}
+Remember: A thread pool is a group of reusable threads.
+20. Why is a thread pool useful?
+A thread pool is useful because:
+1. It saves time.
+2. It saves memory and resources.
+3. It reuses existing threads.
+4. It manages many tasks.
+5. It improves program performance.
+Simple example:
+ExecutorService e =
+    Executors.newFixedThreadPool(2);
+This creates a thread pool with 2 threads.
+
+Remember: Thread pools save resources and improve performance.
+21. Explain the role of the Executors class.
+The Executors class helps us create thread pools easily.
+
+It provides different methods for creating threads.
+
+Important methods:
+Method	Simple meaning
+newFixedThreadPool(3)	Creates 3 threads
+newSingleThreadExecutor()	Creates 1 thread
+newCachedThreadPool()	Creates threads when needed
+newScheduledThreadPool(3)	Creates threads for scheduled tasks
+Simple Java code:
+import java.util.concurrent.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        ExecutorService e =
+            Executors.newFixedThreadPool(3);
+
+        e.shutdown();
+    }
+}
+Remember: Executors helps us create and manage thread pools.
+22. Demonstrate how to create a fixed thread pool.
+A fixed thread pool is a group of threads whose number is specified when creating the pool.
+
+Simple Java program:
+import java.util.concurrent.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        ExecutorService e =
+            Executors.newFixedThreadPool(3);
+
+        e.execute(() ->
+            System.out.println("Hello"));
+
+        e.shutdown();
+    }
+}
+Output:
+Hello
+Explanation:
+1. Import the concurrent package.
+2. Create a pool with 3 threads.
+3. Use execute() to run a task.
+4. Use shutdown() to close the pool after finishing submitted tasks.
+Remember: newFixedThreadPool(3) creates a pool with 3 threads.
+23. Write a Java program that executes multiple tasks using a thread pool.
+Simple Java program:
+import java.util.concurrent.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        ExecutorService e =
+            Executors.newFixedThreadPool(2);
+
+        e.execute(() ->
+            System.out.println("Task 1"));
+
+        e.execute(() ->
+            System.out.println("Task 2"));
+
+        e.execute(() ->
+            System.out.println("Task 3"));
+
+        e.shutdown();
+    }
+}
+Possible output:
+Task 1
+Task 2
+Task 3
+Explanation:
+1. Create a thread pool with 2 threads.
+2. Submit 3 tasks using execute().
+3. The threads perform the tasks.
+4. When one thread finishes, it can take another task.
+5. shutdown() stops accepting new tasks.
+Note: The output order can change because threads work concurrently.
+Important exam revision
+These are the four methods you should remember:
+Java code	Meaning
+Executors.newFixedThreadPool(3)	Creates 3 threads
+executor.execute(task)	Runs a task
+executor.submit(task)	Submits a task and can return a Future
+executor.shutdown()	Stops accepting new tasks
+Test your understanding
+Beginner Java quiz
+0/4 answered
+1. What is a thread pool?
+A group of reusable threads
+A type of computer
+A Java variable
+
+2. Which method creates 3 threads?
+execute(3)
+newFixedThreadPool(3)
+shutdown(3)
+
+3. Which method submits a task?
+shutdown()
+execute()
+import()
+
+4. Which method stops accepting new tasks?
+shutdown()
+execute()
+newFixedThreadPool()
+
+Check my answers
+My promise for your Java lessons: I will keep the codes short, use simple variable names, explain each line, and give you easy examples to remember for exams. 😊

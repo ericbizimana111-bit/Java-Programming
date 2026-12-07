@@ -1,0 +1,11 @@
+15. Explain deadlock and demonstrate a possible deadlock scenario.
+Deadlock is a situation in Java where two or more threads are permanently blocked because each thread is waiting for a resource held by another thread.
+
+In other words, no thread can continue executing because they are waiting for each other to release resources.
+Conditions that cause deadlock
+Deadlock can occur when these four conditions exist:
+1. Mutual Exclusion: A resource can be accessed by only one thread at a time.
+2. Hold and Wait: A thread holds one resource while waiting for another.
+3. No Preemption: A resource cannot be forcibly taken away from a thread.
+4. Circular Wait: Two or more threads wait for resources held by one another.
+Java program demonstrating deadlock
